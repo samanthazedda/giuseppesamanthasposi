@@ -447,6 +447,306 @@ section{padding:6rem 2rem}
 }
 .iban-card.copied .iban-toast{opacity:1}
 
+/* ─── RSVP ─── */
+#rsvp{background:var(--cream);position:relative;overflow:hidden}
+.rsvp-arch{
+  position:absolute;
+  width:min(30vw,200px);height:min(24vw,160px);
+  bottom:0;right:0;
+  background:var(--terracotta-pale);
+  border-radius:50% 50% 0 0 / 50% 50% 0 0;
+  opacity:.5;pointer-events:none;
+}
+.rsvp-arch-2{
+  position:absolute;
+  width:min(16vw,110px);height:min(13vw,90px);
+  top:0;left:min(5vw,40px);
+  background:var(--gold-pale);
+  border-radius:0 0 50% 50% / 0 0 45% 45%;
+  opacity:.6;pointer-events:none;
+}
+
+.rsvp-form{width:100%;max-width:460px;display:flex;flex-direction:column;gap:1.1rem}
+.frow{display:flex;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.4rem;flex:1}
+.field label{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-light)}
+.field input,.field select,.field textarea{
+  border:none;border-bottom:1px solid var(--cream-dark);
+  background:transparent;
+  padding:.55rem 0;
+  font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;
+  color:var(--dark);outline:none;
+  transition:border-color .3s;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--terracotta)}
+.field textarea{resize:none;height:72px}
+.field select{cursor:pointer}
+
+.btn-rsvp{
+  margin-top:.5rem;align-self:center;
+  padding:1rem 3rem;
+  background:var(--terracotta);color:var(--cream);border:none;
+  font-family:'Jost',sans-serif;font-size:.6rem;font-weight:300;
+  letter-spacing:.22em;text-transform:uppercase;
+  cursor:pointer;transition:background .3s,transform .25s;
+  border-radius:1px;
+}
+.btn-rsvp:hover{background:var(--dark);transform:translateY(-2px)}
+
+.rsvp-note{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+
+.success-wrap{
+  display:none;flex-direction:column;align-items:center;gap:1.2rem;text-align:center;
+}
+.success-ring{
+  width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--terracotta);
+  display:flex;align-items:center;justify-content:center;
+}
+.success-ring svg{width:20px;height:20px;stroke:var(--terracotta);fill:none;stroke-width:1.5}
+.success-wrap p{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.5rem;font-weight:300;color:var(--dark);
+}
+.success-wrap small{font-size:.72rem;color:var(--muted)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--dark);
+  padding:4rem 2rem 3rem;
+  display:flex;flex-direction:column;align-items:center;
+  gap:1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.footer-arch{
+  position:absolute;
+  width:min(50vw,320px);height:min(40vw,260px);
+  top:0;left:50%;transform:translateX(-50%);
+  background:rgba(255,255,255,.03);
+  border-radius:0 0 50% 50% / 0 0 45% 45%;
+  pointer-events:none;
+}
+.footer-mono{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:2.5rem;color:var(--cream);opacity:.25;
+}
+.footer-date{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:#3A2C28}
+.footer-love{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1rem;color:var(--muted);opacity:.5;
+}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-20px);transition:opacity .9s ease,transform .9s ease}
+.reveal-left.on{opacity:1;transform:translateX(0)}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fIn{from{opacity:0}to{opacity:1}}
+@keyframes fSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes archDrop{from{opacity:0;transform:translateX(-50%) translateY(-30px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes scrollPulse{0%{top:-100%}100%{top:100%}}
+
+/* ─── LEAFLET CUSTOM ─── */
+.leaflet-container{font-family:'Jost',sans-serif!important}
+.leaflet-popup-content-wrapper{
+  border-radius:4px!important;box-shadow:0 4px 20px rgba(0,0,0,.12)!important;
+}
+.leaflet-popup-content{
+  font-family:'Jost',sans-serif;font-size:.78rem;
+  font-weight:300;color:var(--dark);line-height:1.7;
+  margin:.8rem 1rem!important;
+}
+.leaflet-popup-content strong{font-weight:500;font-size:.82rem}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:600px){
+  nav{padding:1.2rem 1.5rem}
+  nav ul{gap:1.5rem}
+  .cards-grid{grid-template-columns:1fr}
+  .frow{flex-direction:column}
+  .arch-sm-left,.arch-sm-right{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <span class="mono">G&amp;S</span>
+  <ul>
+    <li><a href="#cerimonia">Cerimonia</a></li>
+    <li><a href="#ricevimento">Ricevimento</a></li>
+    <li><a href="#gift">Regalo</a></li>
+    <li><a href="#rsvp">RSVP</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <!-- Background geometry -->
+  <div class="bg-circle-1"></div>
+  <div class="bg-circle-2"></div>
+  <div class="vline-left"></div>
+  <div class="vline-right"></div>
+  <div class="dot-deco dot-1"></div>
+  <div class="dot-deco dot-2"></div>
+  <div class="dot-deco dot-3"></div>
+  <!-- Small arches -->
+  <div class="arch-sm-left"></div>
+  <div class="arch-sm-right"></div>
+  <!-- Main arch -->
+  <div class="arch-main"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow-hero">Annunciamo con gioia</p>
+    <div class="name-block">
+      <span class="n1">Giuseppe</span>
+      <span class="amp">&amp;</span>
+      <span class="n2">Samantha</span>
+    </div>
+    <div class="hero-sep"></div>
+  </div>
+
+  <div style="position:relative;z-index:1;text-align:center;margin-top:2rem;padding-bottom:5rem">
+    <p class="hero-date">Sabato · 22 Maggio 2027 · ore 17:00</p>
+    <p class="hero-loc">Castello di Donnafugata · Ragusa (RG)</p>
+  </div>
+
+  <div class="scroll-ind">
+    <span>Scorri</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ══ COUNTDOWN ══ -->
+<section id="countdown">
+  <p class="cd-eyebrow">Mancano ancora</p>
+  <div class="cd-wrap">
+    <div class="cd-unit"><span class="cd-n" id="cdD">—</span><span class="cd-l">Giorni</span></div>
+    <span class="cd-dot">·</span>
+    <div class="cd-unit"><span class="cd-n" id="cdH">—</span><span class="cd-l">Ore</span></div>
+    <span class="cd-dot">·</span>
+    <div class="cd-unit"><span class="cd-n" id="cdM">—</span><span class="cd-l">Minuti</span></div>
+    <span class="cd-dot">·</span>
+    <div class="cd-unit"><span class="cd-n" id="cdS">—</span><span class="cd-l">Secondi</span></div>
+  </div>
+</section>
+
+<!-- ══ CERIMONIA ══ -->
+<section id="cerimonia">
+  <div class="s-inner">
+    <p class="s-eyebrow reveal">La cerimonia</p>
+    <h2 class="s-title reveal">Un giorno per sempre</h2>
+    <p class="s-body reveal">
+      Vi aspettiamo per condividere questo momento unico.
+      La cerimonia si terrà presso il Castello di Donnafugata,
+      immerso tra gli ulivi della campagna ragusana.
+    </p>
+
+    <div class="cards-grid reveal">
+      <div class="info-card">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <span class="card-lbl">Data</span>
+        <span class="card-val">Sabato<br>22 Maggio 2027</span>
+      </div>
+      <div class="info-card">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <span class="card-lbl">Orario</span>
+        <span class="card-val">Ore 17:00</span>
+      </div>
+      <div class="info-card">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <span class="card-lbl">Luogo</span>
+        <span class="card-val">Castello di<br>Donnafugata</span>
+      </div>
+      <div class="info-card">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <span class="card-lbl">Dress code</span>
+        <span class="card-val">Elegante</span>
+      </div>
+    </div>
+
+    <!-- MAP 1: Castello di Donnafugata -->
+    <div class="map-wrapper reveal" style="margin-top:.5rem">
+      <div class="map-arch-clip">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=14.619%2C36.876%2C14.659%2C36.897&layer=mapnik&marker=36.8867%2C14.6388"
+          title="Castello di Donnafugata" loading="lazy">
+        </iframe>
+        <div class="map-badge">Castello di Donnafugata · Ragusa</div>
+      </div>
+    </div>
+
+    <a href="https://maps.google.com/?q=Castello+di+Donnafugata+Ragusa" target="_blank" class="link-maps reveal">
+      Apri in Google Maps →
+    </a>
+  </div>
+</section>
+
+<!-- ══ RICEVIMENTO ══ -->
+<section id="ricevimento">
+  <div class="section-arch"></div>
+  <div class="section-arch-sm"></div>
+  <div class="section-arch-sm2"></div>
+
+  <div class="s-inner" style="position:relative;z-index:1">
+    <p class="s-eyebrow reveal">Dopo la cerimonia</p>
+    <h2 class="s-title reveal">I festeggiamenti<br>proseguiranno</h2>
+    <p class="s-body reveal">
+      Subito dopo la cerimonia ci sposteremo per il pranzo
+      in un luogo d'eccezione tra i profumi della campagna iblea.
+    </p>
+
+    <span class="venue-big reveal">Case Passamonte</span>
+    <p class="s-body reveal" style="margin-top:-.5rem">
+      Contrada Cava Piana<br>Chiaramonte Gulfi (RG)
+    </p>
+
+    <span class="pill reveal">È gradita conferma entro il 30 Aprile</span>
+
+    <!-- MAP 2: Case Passamonte -->
+    <div class="map-wrapper reveal" style="margin-top:1rem">
+      <div class="map-arch-clip">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=14.690%2C37.018%2C14.730%2C37.039&layer=mapnik&marker=37.0282%2C14.7097"
+          title="Case Passamonte – Chiaramonte Gulfi" loading="lazy">
+        </iframe>
+        <div class="map-badge">Case Passamonte · Chiaramonte Gulfi</div>
+      </div>
+    </div>
+
+    <a href="https://maps.google.com/?q=Chiaramonte+Gulfi+Ragusa+Contrada+Cava+Piana" target="_blank"
+       class="link-maps reveal" style="color:rgba(250,246,241,.7);border-color:rgba(250,246,241,.4)">
+      Apri in Google Maps →
+    </a>
+  </div>
+</section>
+
+<!-- ══ GIFT ══ -->
+<section id="gift">
+  <div class="gift-arch"></div>
+  <div class="gift-arch-2"></div>
+
+  <div class="s-inner" style="position:relative;z-index:1">
+    <p class="s-eyebrow reveal">Un pensiero per noi</p>
+    <h2 class="s-title reveal">La nostra luna di miele</h2>
+    <p class="s-body reveal">
+      La vostra presenza è il regalo più grande.
+      Se lo desiderate, potete contribuire alla realizzazione
+      del nostro viaggio di nozze con un piccolo pensiero.
+    </p>
+
+    <div class="iban-card reveal" id="ibanBox" onclick="copyIban()">
+      <span class="iban-lbl">IBAN</span>
+      <span class="iban-val">IT00 0000 0000 0000 0000 0000 000</span>
+      <span class="iban-hint">Tocca per copiare</span>
+      <span class="iban-toast" id="ibanToast">Copiato negli appunti ✓</span>
+    </div>
+  </div>
+</section>
+
 <!-- ══ RSVP ══ -->
 <section id="rsvp">
   <div class="rsvp-arch"></div>
@@ -484,9 +784,8 @@ section{padding:6rem 2rem}
         <div class="field">
           <label>Presenza al ricevimento</label>
           <select id="fDinner">
-            <option value="Sì, con piacere">Sì, con piacere</option>
-            <option value="Solo cerimonia">Solo cerimonia</option>
-            <option value="Purtroppo non potrò esserci">Purtroppo non potrò esserci</option>
+            <option value="si">Sì, con piacere</option>
+            <option value="no">Solo cerimonia</option>
           </select>
         </div>
       </div>
@@ -495,7 +794,7 @@ section{padding:6rem 2rem}
         <textarea id="fNotes" placeholder="Scrivi qui eventuali note…"></textarea>
       </div>
       <p class="rsvp-note">La conferma è gradita entro il 30 aprile 🤍</p>
-      <button class="btn-rsvp" id="btnSubmit" onclick="submitRSVP()">Conferma la presenza</button>
+      <button class="btn-rsvp" onclick="submitRSVP()">Conferma la presenza</button>
     </div>
 
     <div class="success-wrap" id="successMsg">
@@ -516,6 +815,7 @@ section{padding:6rem 2rem}
   <div style="width:30px;height:1px;background:#2A1E1A"></div>
   <p class="footer-love">Con tutto il nostro amore</p>
 </footer>
+
 
 <script>
 /* ─── NAV scroll ─── */
@@ -555,52 +855,13 @@ function copyIban() {
   });
 }
 
-/* ─── RSVP COLLEGATO A GOOGLE SHEETS ─── */
 function submitRSVP() {
-  const name = document.getElementById('fName').value.trim();
-  const surname = document.getElementById('fSurname').value.trim();
-  const email = document.getElementById('fEmail').value.trim();
-  const guests = document.getElementById('fGuests').value || '1';
-  const dinner = document.getElementById('fDinner').value;
-  const notes = document.getElementById('fNotes').value.trim();
-
-  if (!name || !surname || !email) {
-    alert('Inserisci nome, cognome ed email per continuare.');
-    return;
-  }
-
-  const btn = document.getElementById('btnSubmit');
-  btn.disabled = true;
-  btn.textContent = 'Invio in corso...';
-
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbx8i1g8k-fhAzK-2n6sNg8Y8tzdUnQ4nuhtTqP_mjAcLG5qk5Q9BgunMYyWkKonAK9ytw/exec';
-
-  const formData = {
-    nome: name,
-    cognome: surname,
-    email: email,
-    ospiti: guests,
-    ricevimento: dinner,
-    note: notes
+  const payload = {
+    nome: fName.value, cognome: fSurname.value, email: fEmail.value,
+    ospiti: fGuests.value, ricevimento: fDinner.value, note: fNotes.value
   };
-
-  fetch(scriptURL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(formData)
-  })
-  .then(() => {
-    document.getElementById('rsvpForm').style.display = 'none';
-    const s = document.getElementById('successMsg');
-    s.style.display = 'flex';
-  })
-  .catch(error => {
-    console.error('Errore:', error);
-    alert("Si è verificato un problema durante l'invio. Riprova tra poco.");
-    btn.disabled = false;
-    btn.textContent = 'Conferma la presenza';
-  });
+  fetch('https://google.com', { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) })
+    .then(() => { rsvpForm.style.display = 'none'; successMsg.style.display = 'flex'; });
 }
 </script>
 </body>
